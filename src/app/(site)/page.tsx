@@ -105,13 +105,13 @@ export default async function HomePage() {
                     const d = divisions[(i + row * 3) % divisions.length];
                     const b = brandOf(d.slug);
                     return (
-                      <div key={`${row}-${rep}-${d.id}`} aria-hidden={rep > 0 || row > 0} className="flex h-36 w-80 shrink-0 items-center gap-5 rounded-[var(--radius-card)] bg-white px-7 ring-1 ring-line sm:h-40 sm:w-96">
-                        <Image src={b.logo} alt="" width={64} height={64} className="size-14 object-contain" />
-                        <span>
-                          <span className="block text-xs font-medium" style={{ color: b.color }}>
+                      <div key={`${row}-${rep}-${d.id}`} aria-hidden={rep > 0 || row > 0} className="flex h-36 w-80 shrink-0 items-center gap-5 rounded-[var(--radius-card)] bg-white px-6 ring-1 ring-line sm:h-40 sm:w-[28rem] sm:gap-6 sm:px-8">
+                        <Image src={b.logo} alt="" width={128} height={128} className="size-20 shrink-0 object-contain sm:size-24" />
+                        <span className="min-w-0">
+                          <span className="block text-sm font-semibold" style={{ color: b.color }}>
                             {b.code || "TSA"}
                           </span>
-                          <span className="mt-1 block text-lg font-light text-brand-900">{d.name}</span>
+                          <span className="mt-1 block text-xl leading-tight font-normal text-brand-900 sm:text-2xl sm:whitespace-nowrap">{d.name}</span>
                         </span>
                       </div>
                     );
