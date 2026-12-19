@@ -12,7 +12,7 @@ export default async function GalleryPage() {
   const [items, divisions] = await Promise.all([getGallery(), getDivisions()]);
   return (
     <>
-      <PageHero title="Galeri Dokumentasi" />
+      <PageHero title="Galeri Dokumentasi" subtitle="Galeri" />
       <section className="py-16">
         <Container>
           {items.length ? (

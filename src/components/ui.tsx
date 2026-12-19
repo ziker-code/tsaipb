@@ -19,7 +19,7 @@ export function Container({ className, children, narrow }: { className?: string;
 /** Hero halaman dalam: foto bersama TSA IPB + overlay gelap, menyusut ke kartu saat di-scroll. */
 export function PageHero({ title, subtitle = "TSA IPB 2026, Berdaya, Berkarya, Digdaya!", children }: { title: string; subtitle?: string; children?: ReactNode }) {
   return (
-    <PhotoHero image={heroBg} className="pb-20 pt-40 sm:pb-28 sm:pt-52">
+    <PhotoHero image={heroBg} className="flex min-h-[22rem] flex-col justify-end pb-20 pt-40 sm:min-h-[27rem] sm:pb-28 sm:pt-52">
       <Container>
         <h1 className="max-w-5xl text-4xl font-light leading-[1.05] sm:text-6xl">
           <LineReveal lines={[title]} />

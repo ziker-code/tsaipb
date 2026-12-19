@@ -22,7 +22,7 @@ export function ProgramBrowser({ divisions, programs, initialSlug }: Props) {
 
   return (
     <div>
-      <div role="tablist" aria-label="Pilih divisi" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
+      <div role="tablist" aria-label="Pilih divisi" className="-mx-4 flex gap-2 overflow-x-auto px-4 py-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         {divisions.map((d) => {
           const b = brandOf(d.slug);
           const on = d.id === active;
@@ -34,7 +34,7 @@ export function ProgramBrowser({ divisions, programs, initialSlug }: Props) {
               aria-selected={on}
               aria-controls="program-panel"
               onClick={() => setActive(d.id)}
-              className={cn("relative flex shrink-0 items-center gap-2.5 rounded-full py-2 pl-2 pr-4 text-sm transition-colors duration-300", on ? "text-white" : "text-brand-900 ring-1 ring-line hover:ring-brand-700/30")}
+              className={cn("relative flex shrink-0 items-center gap-2.5 rounded-full py-2 pl-2 pr-4 text-sm transition-colors duration-300", on ? "text-white" : "text-brand-900 ring-1 ring-inset ring-line hover:ring-brand-700/30")}
             >
               {on && <m.span layoutId="division-tab" className="absolute inset-0 rounded-full" style={{ backgroundColor: b.color }} transition={{ type: "spring", stiffness: 380, damping: 34 }} />}
               <span className={cn("relative grid size-7 place-items-center rounded-full", on ? "bg-white" : "bg-canvas")}>

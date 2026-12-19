@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 const items: { href: string; label: string; icon: IconName }[] = [
   { href: "/admin/berita", label: "Berita", icon: "newspaper-outline" },
   { href: "/admin/program", label: "Program Kerja", icon: "folder-outline" },
+  { href: "/admin/pengurus", label: "Foto Pengurus", icon: "people-outline" },
   { href: "/admin/galeri", label: "Galeri", icon: "images-outline" },
   { href: "/admin/cerita", label: "Cerita Mereka", icon: "chatbubble-ellipses-outline" },
   { href: "/admin/pengaturan", label: "Pengaturan", icon: "settings-outline" },

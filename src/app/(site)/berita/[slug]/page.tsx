@@ -37,7 +37,7 @@ export default async function PostPage({ params }: PageProps<"/berita/[slug]">) 
 
   return (
     <>
-      <PhotoHero image={heroBg} className="pb-16 pt-40 sm:pb-24 sm:pt-48">
+      <PhotoHero image={heroBg} className="flex min-h-[22rem] flex-col justify-end pb-20 pt-40 sm:min-h-[27rem] sm:pb-28 sm:pt-52">
         <Container narrow className="relative">
           <Link href="/berita" className="inline-flex items-center gap-1 text-sm text-white/80 hover:text-white">
             <Icon name="arrow-back" className="size-4" aria-hidden="true" /> Semua berita

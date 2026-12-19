@@ -3,6 +3,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { createPublicClient } from "./supabase/public";
 import { fallbackDivisions, fallbackPrograms } from "./fallback";
 import type { Division, GalleryItem, Member, Post, Program, SiteSettings, Testimonial } from "./types";
+import type { MemberPhotoMap } from "@/app/(site)/struktur/org-data";
 
 /**
  * Lapisan baca konten publik. Semua fungsi di-cache dan diberi tag,
@@ -45,6 +46,19 @@ export async function getSettings(): Promise<SiteSettings> {
     profile_video_url: typeof map.profile_video_url === "string" ? map.profile_video_url : "",
     contact_email: typeof map.contact_email === "string" ? map.contact_email : "",
   };
+}
+
+/** Peta foto profil pengurus yang disimpan di `settings.member_photos` (tanpa ubah skema DB). */
+export async function getMemberPhotos(): Promise<MemberPhotoMap> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(tags.settings);
+
+  const supabase = createPublicClient();
+  if (!supabase) return {};
+  const { data } = await supabase.from("settings").select("value").eq("key", "member_photos").maybeSingle();
+  if (!data?.value || typeof data.value !== "object" || Array.isArray(data.value)) return {};
+  return data.value as MemberPhotoMap;
 }
 
 // --------------------------------------------------------------- divisions

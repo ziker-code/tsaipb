@@ -43,7 +43,7 @@ export default async function ProgramDetailPage({ params }: PageProps<"/program/
 
   return (
     <>
-      <PhotoHero image={heroBg} className="pb-20 pt-40 sm:pb-28 sm:pt-52">
+      <PhotoHero image={heroBg} className="flex min-h-[22rem] flex-col justify-end pb-20 pt-40 sm:min-h-[27rem] sm:pb-28 sm:pt-52">
         <span aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-30 mix-blend-screen" style={{ background: `radial-gradient(50% 70% at 85% 25%, ${brand.color}, transparent 70%)` }} />
         <Image src={brand.logo} alt="" aria-hidden="true" width={260} height={260} className="pointer-events-none absolute -right-8 top-24 hidden h-64 w-auto object-contain opacity-90 drop-shadow-2xl md:block lg:right-16" />
         <Container className="relative">

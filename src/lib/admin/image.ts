@@ -22,7 +22,7 @@ export async function compressImage(file: File): Promise<Blob> {
   return blob && blob.size < file.size ? blob : file;
 }
 
-type Folder = "posts" | "programs" | "gallery" | "stories";
+type Folder = "posts" | "programs" | "gallery" | "stories" | "members";
 
 /**
  * Kompres lalu upload ke ImageKit (folder /tsaipb/<folder>), kembalikan URL publik.

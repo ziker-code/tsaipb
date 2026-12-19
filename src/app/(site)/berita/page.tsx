@@ -12,7 +12,7 @@ export default async function NewsPage() {
   const posts = await getPosts();
   return (
     <>
-      <PageHero title="Berita, Blog & Publikasi" />
+      <PageHero title="Berita, Blog & Publikasi" subtitle="Berita & Blog" />
       <section className="py-16">
         <Container>
           {posts.length ? (
