@@ -1,11 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { useId, useState } from "react";
 import { cn } from "@/lib/cn";
 
-export type AccordionItem = { q: string; a: string };
+export type AccordionItem = {
+  q: string;
+  a: string;
+  /** Opsional: ubah potongan teks tertentu dalam jawaban menjadi tautan internal. */
+  link?: { text: string; href: string };
+};
 
 /** Accordion bergaya referensi FAQ: garis tipis, ikon + berputar jadi ×, tinggi beranimasi. */
 export function Accordion({ items, className, tone = "dark" }: { items: AccordionItem[]; className?: string; tone?: "dark" | "light" }) {
@@ -53,7 +59,25 @@ export function Accordion({ items, className, tone = "dark" }: { items: Accordio
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className={cn("max-w-xl pb-6 text-sm leading-relaxed", tone === "dark" ? "text-white/70" : "text-muted")}>{it.a}</p>
+                  <p className={cn("max-w-xl pb-6 text-sm leading-relaxed", tone === "dark" ? "text-white/70" : "text-muted")}>
+                    {it.link && it.a.includes(it.link.text) ? (
+                      <>
+                        {it.a.slice(0, it.a.indexOf(it.link.text))}
+                        <Link
+                          href={it.link.href}
+                          className={cn(
+                            "underline underline-offset-4 transition-colors",
+                            tone === "dark" ? "text-gold-300 hover:text-white" : "text-brand-700 hover:text-brand-900",
+                          )}
+                        >
+                          {it.link.text}
+                        </Link>
+                        {it.a.slice(it.a.indexOf(it.link.text) + it.link.text.length)}
+                      </>
+                    ) : (
+                      it.a
+                    )}
+                  </p>
                 </m.div>
               )}
             </AnimatePresence>
